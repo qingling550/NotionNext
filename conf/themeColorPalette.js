@@ -65,13 +65,13 @@ const THEME_COLOR_DEFAULTS = {
   game: { PRIMARY: '#22c55e', BG: '#ffffff' },
   gitbook: { PRIMARY: '#16a34a' },
   heo: {
-    PRIMARY: '#4f65f0',
-    BG: '#f7f9fe',
+    PRIMARY: '#2b2f36',
+    BG: '#f6f4ef',
     CARD: '#ffffff',
     TEXT: '#000000',
     TEXT_SECONDARY: '#4b5563',
-    PRIMARY_DARK: '#4f65f0',
-    BG_DARK: '#18171d',
+    PRIMARY_DARK: '#b03a2e',
+    BG_DARK: '#161513',
     CARD_DARK: '#1e1e1e',
     TEXT_DARK: '#f3f4f6',
     TEXT_SECONDARY_DARK: '#d1d5db'
