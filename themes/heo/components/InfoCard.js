@@ -99,6 +99,9 @@ export function InfoCard(props) {
       </div>
 
       <h2 className='text-3xl font-extrabold mt-3'>{siteConfig('AUTHOR')}</h2>
+      {siteConfig('BIO') && (
+        <p className='text-sm opacity-90 mt-1 leading-snug'>{siteConfig('BIO')}</p>
+      )}
 
       {/* 公告栏 */}
       <Announcement post={notice} style={{ color: 'white !important' }} />
