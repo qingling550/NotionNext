@@ -35,8 +35,8 @@ export const MenuListTop = props => {
     links = links.concat(customNav)
   }
 
-  // 如果 开启自定义菜单，则覆盖Page生成的菜单
-  if (siteConfig('CUSTOM_MENU')) {
+  // 如果 开启自定义菜单，且确实配了 Menu 行，才覆盖默认菜单
+  if (siteConfig('CUSTOM_MENU') && Array.isArray(customMenu) && customMenu.length > 0) {
     links = customMenu
   }
 
