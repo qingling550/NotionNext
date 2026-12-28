@@ -6,6 +6,7 @@
  */
 
 import fs from 'node:fs'
+import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -117,7 +118,8 @@ function loadEnvModeAndLink() {
   let blogLink = ''
   if (mode === 'blog') {
     try {
-      blogLink = String(require('../../blog.config.js').LINK || '').trim()
+      const requireCjs = createRequire(import.meta.url)
+      blogLink = String(requireCjs('../../blog.config.js').LINK || '').trim()
     } catch (e) {}
   }
   const link = String(
