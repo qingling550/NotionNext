@@ -113,8 +113,15 @@ function loadEnvModeAndLink() {
     seo: 'https://seo.tangly1024.com',
     starter: 'https://starter.tangly1024.com'
   }
+  // 博客模式：优先用站点自己的 BLOG.LINK，避免 robots/llms 指向模板作者的域名
+  let blogLink = ''
+  if (mode === 'blog') {
+    try {
+      blogLink = String(require('../../blog.config.js').LINK || '').trim()
+    } catch (e) {}
+  }
   const link = String(
-    process.env.NEXT_PUBLIC_LINK || defaultLinks[mode] || defaultLinks.blog
+    process.env.NEXT_PUBLIC_LINK || blogLink || defaultLinks[mode] || defaultLinks.blog
   )
     .trim()
     .replace(/\/+$/, '')
