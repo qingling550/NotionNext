@@ -3,7 +3,6 @@ import { siteConfig } from '@/lib/config'
 import { fetchGlobalAllData } from '@/lib/db/SiteDataApi'
 import { DynamicLayout } from '@/themes/theme'
 import { useRouter } from 'next/router'
-import { useEffect, useState } from 'react'
 
 /**
  * 搜索路由
@@ -14,12 +13,7 @@ const Search = props => {
   const { posts } = props
 
   const router = useRouter()
-  // 静态导出下 query 在 hydration 后才可用，用 state 兜住一次更新
-  const [keyword, setKeyword] = useState(() => router?.query?.s || '')
-  useEffect(() => {
-    const s = router?.query?.s
-    if (s) setKeyword(s)
-  }, [router?.query?.s])
+  const keyword = router?.query?.s
 
   let filteredPosts
   // 静态过滤
