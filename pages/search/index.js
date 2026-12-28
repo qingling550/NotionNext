@@ -2,42 +2,46 @@ import BLOG from '@/blog.config'
 import { siteConfig } from '@/lib/config'
 import { fetchGlobalAllData } from '@/lib/db/SiteDataApi'
 import { DynamicLayout } from '@/themes/theme'
-import { useRouter } from 'next/router'
+import { useEffect, useState } from 'react'
 
 /**
- * 搜索路由
- * @param {*} props
- * @returns
+ * 搜索页（纯前端过滤，兼容静态导出）
+ * 读取 location.search 的 ?s= 关键词，在浏览器里过滤文章标题/摘要/分类
  */
 const Search = props => {
   const { posts } = props
+  const [keyword, setKeyword] = useState('')
 
-  const router = useRouter()
-  const keyword = router?.query?.s
+  useEffect(() => {
+    const read = () => {
+      const params = new URLSearchParams(window.location.search)
+      setKeyword((params.get('s') || '').trim())
+    }
+    read()
+    window.addEventListener('popstate', read)
+    return () => window.removeEventListener('popstate', read)
+  }, [])
 
-  let filteredPosts
-  // 静态过滤
+  let filteredPosts = []
   if (keyword) {
-    filteredPosts = posts.filter(post => {
-      const tagContent = post?.tags ? post?.tags.join(' ') : ''
-      const categoryContent = post.category ? post.category.join(' ') : ''
-      const searchContent =
-        post.title + post.summary + tagContent + categoryContent
-      return searchContent.toLowerCase().includes(keyword.toLowerCase())
+    const kw = keyword.toLowerCase()
+    filteredPosts = (posts || []).filter(post => {
+      const tagContent = post?.tags ? post.tags.join(' ') : ''
+      const categoryContent = post?.category ? [].concat(post.category).join(' ') : ''
+      const searchContent = post.title + post.summary + tagContent + categoryContent
+      return searchContent.toLowerCase().includes(kw)
     })
-  } else {
-    filteredPosts = []
   }
 
-  props = {
+  const nextProps = {
     ...props,
     posts: filteredPosts,
     postCount: filteredPosts.length,
-    keyword: keyword || ''
+    keyword
   }
 
-  const theme = siteConfig('THEME', BLOG.THEME, props.NOTION_CONFIG)
-  return <DynamicLayout theme={theme} layoutName='LayoutSearch' {...props} />
+  const theme = siteConfig('THEME', BLOG.THEME, nextProps.NOTION_CONFIG)
+  return <DynamicLayout theme={theme} layoutName='LayoutSearch' {...nextProps} />
 }
 
 /**
