@@ -35,17 +35,17 @@ const Style = () => {
   return (
     <style jsx global>{`
       #theme-heo {
-        --heo-color-primary: #4f65f0;
-        --heo-color-primary-hover: #4f46e5;
+        --heo-color-primary: #2b2f36;
+        --heo-color-primary-hover: #1d2127;
         --heo-color-primary-text: #ffffff;
-        --heo-color-accent: #ca8a04;
+        --heo-color-accent: #b03a2e;
         --heo-color-bg: ${bgColor};
         --heo-color-bg-dark: ${bgDarkColor};
         --heo-color-card: #ffffff;
         --heo-color-card-dark: #1e1e1e;
-        --heo-color-card-muted: #f1f3f8;
-        --heo-color-border: #4f46e5;
-        --heo-color-border-dark: #ca8a04;
+        --heo-color-card-muted: #efece5;
+        --heo-color-border: #2b2f36;
+        --heo-color-border-dark: #b03a2e;
         --heo-color-text-light: #000000;
         --heo-color-text-secondary-light: #4b5563;
         --heo-color-text-dark: #f3f4f6;
