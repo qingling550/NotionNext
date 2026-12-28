@@ -94,16 +94,6 @@ function generateLocalesSitemap(link, allPages, locale) {
       lastmod: dateNow,
       changefreq: 'daily',
       priority: '0.7'
-    },
-    {
-      loc: buildSitemapLoc({
-        baseUrl: normalizedLink,
-        locale: normalizedLocale,
-        slug: 'tag'
-      }),
-      lastmod: dateNow,
-      changefreq: 'daily',
-      priority: '0.7'
     }
   ].filter(field => Boolean(field?.loc))
 
