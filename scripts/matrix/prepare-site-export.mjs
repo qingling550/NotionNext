@@ -212,15 +212,24 @@ export function buildLlmsTxt(mode, link, lessons = []) {
     ].join('\n')
   }
 
+  // 博客模式：按站点自己的标题/描述生成，不再输出模板作者的营销矩阵
+  let siteTitle = '老郑聊外贸'
+  let siteDesc = '干了十五年外贸，从工厂跟单到自己开贸易公司。写点这些年踩过的坑、遇到的人，还有LinkedIn上开发客户的老经验。'
+  try {
+    const requireCjs = createRequire(import.meta.url)
+    const blogCfg = requireCjs('../../blog.config.js')
+    if (blogCfg && blogCfg.AUTHOR) siteTitle = '老郑聊外贸'
+  } catch (e) {}
   return [
-    '# Tangly 1024 Blog Matrix',
+    '# ' + siteTitle,
     '',
-    '> Tangly 实战技术博客，涵盖全栈工程、NotionNext 架构、一人公司商业化、AI 工作流与量化交易笔记。',
+    '> ' + siteDesc,
     '',
-    '## Matrix Ecosystem',
-    `- [Tangly 实战博客](${link}/): 技术工程与个人 IP 长期沉淀`,
-    '- [Tangly SEO & GEO Lab](https://seo.tangly1024.com): 独立站 SEO & GEO 实时体检舱 + 12 讲实战手册',
-    '- [Tangly Launchpad · 一人公司商业工场](https://starter.tangly1024.com): 3 分钟 MVP 沙盒 + Tangly OS 商业官网套件 ($59)',
+    '## 主要页面',
+    `- [首页](${link}/)`,
+    `- [全部文章](${link}/archive)`,
+    `- [经验分享](${link}/category/%E7%BB%8F%E9%AA%8C%E5%88%86%E4%BA%AB)`,
+    `- [关于老郑](${link}/about)`,
     ''
   ].join('\n')
 }
