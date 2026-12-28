@@ -25,12 +25,14 @@ export function AnalyticsCard(props) {
                     <div>{postCount}</div>
                 </div>
             </div>
-            <div className='inline'>
+            {false && siteTimeTitle && diffDays >= 0 && (
+              <div className='inline'>
                 <div className='flex justify-between'>
-                    <div>{siteTimeTitle}</div>
-                    <div>{diffDays} 天</div>
+                  <div>{siteTimeTitle}</div>
+                  <div>{diffDays} 天</div>
                 </div>
-            </div>
+              </div>
+            )}
             <div className='hidden busuanzi_container_site_pv'>
                 <div className='flex justify-between'>
                     <div>{siteVisitTitle}</div>
