@@ -19,12 +19,14 @@ export function AnalyticsCard(props) {
   const { postCount } = props
   return <>
         <div className='text-md flex flex-col space-y-1 justify-center px-3'>
-            <div className='inline'>
+            {false && postCountTitle && (
+              <div className='inline'>
                 <div className='flex justify-between'>
                     <div>{postCountTitle}</div>
                     <div>{postCount}</div>
                 </div>
-            </div>
+              </div>
+            )}
             {false && siteTimeTitle && diffDays >= 0 && (
               <div className='inline'>
                 <div className='flex justify-between'>
