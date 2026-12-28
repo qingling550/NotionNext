@@ -23,11 +23,7 @@ export default function PostHeader({ post, siteInfo, isDarkMode, lock }) {
     <div
       id='post-bg'
       className='md:mb-0 -mb-5 w-full h-[30rem] relative md:flex-shrink-0 overflow-hidden bg-cover bg-center bg-no-repeat z-10'
-      style={{
-        '--heo-post-bg-accent': isDarkMode
-          ? 'var(--heo-color-accent)'
-          : 'var(--heo-color-primary)'
-      }}>
+>
       <style jsx>{`
         .coverdiv:after {
           position: absolute;
@@ -36,21 +32,21 @@ export default function PostHeader({ post, siteInfo, isDarkMode, lock }) {
           height: 100%;
           top: 0;
           left: 0;
-          box-shadow: 110px -130px 500px 100px
-            var(--heo-post-bg-accent) inset;
+          background: linear-gradient(
+            100deg,
+            rgba(12, 12, 16, 0.94) 0%,
+            rgba(12, 12, 16, 0.82) 42%,
+            rgba(12, 12, 16, 0.45) 70%,
+            rgba(12, 12, 16, 0.25) 100%
+          );
         }
       `}</style>
 
-      <div
-        className='absolute top-0 w-full h-full py-10 flex justify-center items-center'
-        style={{ backgroundColor: 'var(--heo-post-bg-accent)' }}>
+      <div className='absolute top-0 w-full h-full overflow-hidden'>
         {/* 文章背景图 */}
         <div
           id='post-cover-wrapper'
-          style={{
-            filter: 'blur(15px)'
-          }}
-          className='coverdiv lg:opacity-50 lg:translate-x-96 lg:rotate-12'>
+          className='coverdiv absolute inset-0'>
           <LazyImage
             id='post-cover'
             className='w-full h-full object-cover max-h-[50rem] min-w-[50vw] min-h-[20rem]'
