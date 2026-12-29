@@ -1,64 +1,48 @@
-import LazyImage from '@/components/LazyImage'
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
-// import Image from 'next/image'
 import SmartLink from '@/components/SmartLink'
 import { useRouter } from 'next/router'
 
-/**
- * 最新文章列表
- * @param posts 所有文章数据
- * @param sliceCount 截取展示的数量 默认6
- * @constructor
- */
-export default function LatestPostsGroupMini({ latestPosts, siteInfo }) {
-  // 获取当前路径
+export default function LatestPostsGroupMini({ latestPosts }) {
   const currentPath = useRouter().asPath
   const { locale } = useGlobal()
   const SUB_PATH = siteConfig('SUB_PATH', '')
+  const list = (latestPosts || []).slice(0, 6)
 
-  return latestPosts ? (
+  if (!list.length) {
+    return null
+  }
+
+  return (
     <>
-      <div className=' mb-2 px-1 flex flex-nowrap justify-between'>
-        <div>
-          <i className='mr-2 fas fas fa-history' />
-          {locale.COMMON.LATEST_POSTS}
-        </div>
+      <div className='mb-2 flex items-center justify-between text-sm font-semibold dark:text-gray-200'>
+        <span>{locale.COMMON.LATEST_POSTS}</span>
+        <SmartLink href='/archive' className='text-xs font-normal text-gray-400 hover:underline'>
+          全部 →
+        </SmartLink>
       </div>
-      {latestPosts.map(post => {
-        const selected =
-          currentPath === `${SUB_PATH}/${post.slug}`
-        const headerImage = post?.pageCoverThumbnail
-          ? post.pageCoverThumbnail
-          : siteInfo?.pageCover
-
+      {list.map(post => {
+        const selected = currentPath === `${SUB_PATH}/${post.slug}`
         return (
           <SmartLink
             key={post.id}
             title={post.title}
             href={post?.href}
             passHref
-            className={'my-3 flex'}>
-            <div className='w-20 h-14 overflow-hidden relative'>
-              <LazyImage
-                src={`${headerImage}`}
-                className='object-cover w-full h-full rounded-lg'
-              />
-            </div>
+            className={'block my-2.5 group'}>
             <div
               className={
-                (selected ? ' text-[var(--heo-color-primary)] ' : 'dark:text-gray-200') +
-                ' text-sm overflow-x-hidden hover:text-[var(--heo-color-primary)] px-2 duration-200 w-full rounded ' +
-                ' dark:hover:text-[var(--heo-color-accent)] cursor-pointer items-center flex'
+                (selected ? 'text-[var(--heo-color-primary)]' : 'text-gray-700 dark:text-gray-300') +
+                ' text-sm leading-snug line-clamp-2 group-hover:text-[var(--heo-color-primary)] dark:group-hover:text-[var(--heo-color-accent)] transition-colors'
               }>
-              <div>
-                <div className='line-clamp-2 menu-link'>{post.title}</div>
-                <div className='text-gray-400'>{post.publishDay}</div>
-              </div>
+              {post.title}
+            </div>
+            <div className='text-xs text-gray-400 mt-0.5'>
+              {post.publishDay || post.lastEditedDay}
             </div>
           </SmartLink>
         )
       })}
     </>
-  ) : null
+  )
 }
