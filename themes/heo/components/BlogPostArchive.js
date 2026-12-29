@@ -13,8 +13,8 @@ const BlogPostArchive = ({ posts = [], archiveTitle, siteInfo }) => {
 
   const day = post => {
     const s = post.publishDay || post.lastEditedDay || ''
-    const m = String(s).match(/(\d{4})-(\d{2})-(\d{2})/)
-    return m ? `${m[2]}-${m[3]}` : s
+    const m = String(s).match(/(\d{4})-(\d{1,2})-(\d{1,2})/)
+    return m ? `${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}` : s
   }
 
   const summaryOf = post => {
