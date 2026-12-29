@@ -1,7 +1,6 @@
 import { InfoCard } from './InfoCard'
 import LatestPostsGroupMini from './LatestPostsGroupMini'
 import TagGroups from './TagGroups'
-import { AnalyticsCard } from './AnalyticsCard'
 import Card from './Card'
 import Catalog from './Catalog'
 import dynamic from 'next/dynamic'
@@ -56,16 +55,12 @@ export default function SideRight(props) {
 
         <FaceBookPage />
 
-        {/* 标签 + 统计 */}
-        <Card className='bg-[var(--heo-color-card)] dark:bg-[var(--heo-color-card-dark)] dark:text-white'>
-          {sortedTags.length > 0 && (
-            <>
-              <TagGroups tags={sortedTags} currentTag={currentTag} />
-              <hr className='mx-1 flex border-dashed relative my-4' />
-            </>
-          )}
-          <AnalyticsCard {...props} />
-        </Card>
+        {/* 标签（有标签才显示；统计卡已清空，不再占据侧栏） */}
+        {sortedTags.length > 0 && (
+          <Card className='bg-[var(--heo-color-card)] dark:bg-[var(--heo-color-card-dark)] dark:text-white'>
+            <TagGroups tags={sortedTags} currentTag={currentTag} />
+          </Card>
+        )}
       </div>
     </div>
   )
