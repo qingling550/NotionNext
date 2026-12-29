@@ -3,9 +3,17 @@ import { useGlobal } from '@/lib/global'
 import CONFIG from '../config'
 import { MenuItemDrop } from './MenuItemDrop'
 
+/**
+ * 顶部导航：首页 / 归档 / 关于老郑
+ * 搜索统一收进顶栏右边的放大镜，不再单独占一个菜单位
+ */
 export const MenuListTop = props => {
-  const { customNav, customMenu } = props
+  const { customNav } = props
   const { locale } = useGlobal()
+
+  const customLinks = (customNav || []).filter(
+    item => !item?.href?.includes('/search') && item?.name !== locale.NAV.SEARCH
+  )
 
   let links = [
     {
@@ -16,31 +24,17 @@ export const MenuListTop = props => {
       show: siteConfig('HEO_MENU_INDEX', null, CONFIG)
     },
     {
-      id: 2,
-      icon: 'fas fa-search',
-      name: locale.NAV.SEARCH,
-      href: '/search',
-      show: siteConfig('HEO_MENU_SEARCH', null, CONFIG)
-    },
-    {
       id: 3,
       icon: 'fas fa-archive',
       name: locale.NAV.ARCHIVE,
       href: '/archive',
       show: siteConfig('HEO_MENU_ARCHIVE', null, CONFIG)
     }
-  ]
+  ].concat(customLinks)
 
-  if (customNav) {
-    links = links.concat(customNav)
-  }
+  links = links.filter(link => link && link.show)
 
-  // 如果 开启自定义菜单，且确实配了 Menu 行，才覆盖默认菜单
-  if (siteConfig('CUSTOM_MENU') && Array.isArray(customMenu) && customMenu.length > 0) {
-    links = customMenu
-  }
-
-  if (!links || links.length === 0) {
+  if (links.length === 0) {
     return null
   }
 
@@ -49,10 +43,9 @@ export const MenuListTop = props => {
       <nav
         id='nav-mobile'
         className='leading-8 justify-center font-light w-full flex'>
-        {links?.map(
-          (link, index) =>
-            link && link.show && <MenuItemDrop key={index} link={link} />
-        )}
+        {links.map((link, index) => (
+          <MenuItemDrop key={link.id || index} link={link} />
+        ))}
       </nav>
     </>
   )
