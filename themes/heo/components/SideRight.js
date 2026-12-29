@@ -1,12 +1,10 @@
-import Live2D from '@/components/Live2D'
-import dynamic from 'next/dynamic'
-import { AnalyticsCard } from './AnalyticsCard'
-import Card from './Card'
-import Catalog from './Catalog'
 import { InfoCard } from './InfoCard'
 import LatestPostsGroupMini from './LatestPostsGroupMini'
 import TagGroups from './TagGroups'
-import TouchMeCard from './TouchMeCard'
+import { AnalyticsCard } from './AnalyticsCard'
+import Card from './Card'
+import Catalog from './Catalog'
+import dynamic from 'next/dynamic'
 
 const FaceBookPage = dynamic(
   () => {
@@ -22,14 +20,11 @@ const FaceBookPage = dynamic(
 )
 
 /**
- * Hexo主题右侧栏
- * @param {*} props
- * @returns
+ * 右侧栏：作者卡 + 最新更新（纯文字）+ 目录 + 标签 + 统计
+ * 去掉交流群卡片、Live2D、封面缩略图等模板感较重的零件
  */
 export default function SideRight(props) {
-  const { post, lock, tagOptions, currentTag, rightAreaSlot } = props
-
-  // 只摘取标签的前60个，防止右侧过长
+  const { post, lock, tagOptions, currentTag } = props
   const sortedTags = tagOptions?.slice(0, 60) || []
 
   return (
@@ -37,36 +32,38 @@ export default function SideRight(props) {
       <InfoCard {...props} className='w-72 wow fadeInUp' />
 
       <div className='sticky top-20 space-y-4'>
-        {/* 文章页显示目录（上锁文章不显示） */}
+        {/* 文章页目录 */}
         {!lock && post && post.toc && post.toc.length > 0 && (
           <Card className='bg-[var(--heo-color-card)] dark:bg-[var(--heo-color-card-dark)] wow fadeInUp'>
             <Catalog toc={post.toc} />
           </Card>
         )}
 
-        {/* 联系交流群 */}
-        <div className='wow fadeInUp'>
-          <TouchMeCard />
-        </div>
+        {/* 关于入口 */}
+        <Card className='bg-[var(--heo-color-card)] dark:bg-[var(--heo-color-card-dark)]'>
+          <a href='/about' className='block text-sm'>
+            <div className='font-bold text-base mb-1 dark:text-gray-100'>关于老郑</div>
+            <div className='text-gray-500 dark:text-gray-300 leading-relaxed'>
+              干了十五年外贸，工厂跟单出身，现在自己开公司。写点这些年踩过的坑。
+            </div>
+          </a>
+        </Card>
 
-        {/* 最新文章列表 */}
-        <div
-          className={
-            'border wow fadeInUp  hover:border-[var(--heo-color-border)] dark:hover:border-[var(--heo-color-border-dark)] duration-200 dark:border-gray-700 dark:bg-[var(--heo-color-card-dark)] dark:text-white rounded-xl lg:p-6 p-4 hidden lg:block bg-[var(--heo-color-card)]'
-          }>
+        {/* 最新更新 */}
+        <Card className='bg-[var(--heo-color-card)] dark:bg-[var(--heo-color-card-dark)]'>
           <LatestPostsGroupMini {...props} />
-        </div>
-
-        {rightAreaSlot}
+        </Card>
 
         <FaceBookPage />
-        <Live2D />
 
-        {/* 标签和成绩 */}
-        <Card
-          className={
-            'bg-[var(--heo-color-card)] dark:bg-[var(--heo-color-card-dark)] dark:text-white hover:border-[var(--heo-color-border)] dark:hover:border-[var(--heo-color-border-dark)] duration-200'
-          }>
+        {/* 标签 + 统计 */}
+        <Card className='bg-[var(--heo-color-card)] dark:bg-[var(--heo-color-card-dark)] dark:text-white'>
+          {sortedTags.length > 0 && (
+            <>
+              <TagGroups tags={sortedTags} currentTag={currentTag} />
+              <hr className='mx-1 flex border-dashed relative my-4' />
+            </>
+          )}
           <AnalyticsCard {...props} />
         </Card>
       </div>
