@@ -48,13 +48,14 @@ export default function SearchNav(props) {
                 })}
             </div>
         </Card>
-        {/* 标签 */}
+        {/* 标签（没有标签时整块不显示） */}
+        {tagOptions && tagOptions.length > 0 && (
         <Card className="w-full mt-4 bg-[var(--heo-color-card)] dark:bg-[var(--heo-color-bg-dark)]">
             <div className="dark:text-gray-200 mb-5 ml-4 text-3xl">
                 {locale.COMMON.TAGS}:
             </div>
             <div id="tags-list" className="duration-200 flex flex-wrap ml-8">
-                {tagOptions?.map(tag => {
+                {tagOptions.map(tag => {
                   return (
                         <div key={tag.name} className="p-2">
                             <TagItemMini key={tag.name} tag={tag} />
@@ -63,6 +64,7 @@ export default function SearchNav(props) {
                 })}
             </div>
         </Card>
+        )}
     </div>
 </>
 }
